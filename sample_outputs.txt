@@ -1,0 +1,153 @@
+===== Demo 1 =====
+Regex: ab*a   (m = 3 positions)
+Positions: p1='a', p2='b', p3='a'
+first  = {p1}
+last   = {p3}
+follow(p1) = {p2, p3}
+follow(p2) = {p2, p3}
+follow(p3) = {}
+Transitions (state --char--> state):
+  0 --a--> 1
+  1 --a--> 3
+  1 --b--> 2
+  2 --a--> 3
+  2 --b--> 2
+Accepting states: {3}
+String: "abba"  (n = 4)
+  S_0 (start): {0}
+  S_1 (after 'a'): {1}
+  S_2 (after 'b'): {2}
+  S_3 (after 'b'): {2}
+  S_4 (after 'a'): {3}
+Result: MATCH
+Density Delta = 5   (n+1 = 5, n*m+1 = 13)
+Thompson NFA (epsilon-closure): 8 states, MATCH, density Delta_T = 15
+
+===== Demo 2 =====
+Regex: ab*a   (m = 3 positions)
+Positions: p1='a', p2='b', p3='a'
+first  = {p1}
+last   = {p3}
+follow(p1) = {p2, p3}
+follow(p2) = {p2, p3}
+follow(p3) = {}
+Transitions (state --char--> state):
+  0 --a--> 1
+  1 --a--> 3
+  1 --b--> 2
+  2 --a--> 3
+  2 --b--> 2
+Accepting states: {3}
+String: "abca"  (n = 4)
+  S_0 (start): {0}
+  S_1 (after 'a'): {1}
+  S_2 (after 'b'): {2}
+  S_3 (after 'c'): {}
+Result: NO MATCH
+Density Delta = 3   (n+1 = 5, n*m+1 = 13)
+Thompson NFA (epsilon-closure): 8 states, NO MATCH, density Delta_T = 10
+
+===== Demo 3 =====
+Regex: a(a*)(aba)*(b|c)   (m = 7 positions)
+Positions: p1='a', p2='a', p3='a', p4='b', p5='a', p6='b', p7='c'
+first  = {p1}
+last   = {p6, p7}
+follow(p1) = {p2, p3, p6, p7}
+follow(p2) = {p2, p3, p6, p7}
+follow(p3) = {p4}
+follow(p4) = {p5}
+follow(p5) = {p3, p6, p7}
+follow(p6) = {}
+follow(p7) = {}
+Transitions (state --char--> state):
+  0 --a--> 1
+  1 --a--> 2
+  1 --a--> 3
+  1 --b--> 6
+  1 --c--> 7
+  2 --a--> 2
+  2 --a--> 3
+  2 --b--> 6
+  2 --c--> 7
+  3 --b--> 4
+  4 --a--> 5
+  5 --a--> 3
+  5 --b--> 6
+  5 --c--> 7
+Accepting states: {6, 7}
+String: "aaabab"  (n = 6)
+  S_0 (start): {0}
+  S_1 (after 'a'): {1}
+  S_2 (after 'a'): {2, 3}
+  S_3 (after 'a'): {2, 3}
+  S_4 (after 'b'): {4, 6}
+  S_5 (after 'a'): {5}
+  S_6 (after 'b'): {6}
+Result: MATCH
+Density Delta = 10   (n+1 = 7, n*m+1 = 43)
+Thompson NFA (epsilon-closure): 20 states, MATCH, density Delta_T = 45
+
+===== Demo 4 =====
+Regex: a(b|c)d   (m = 4 positions)
+Positions: p1='a', p2='b', p3='c', p4='d'
+first  = {p1}
+last   = {p4}
+follow(p1) = {p2, p3}
+follow(p2) = {p4}
+follow(p3) = {p4}
+follow(p4) = {}
+Transitions (state --char--> state):
+  0 --a--> 1
+  1 --b--> 2
+  1 --c--> 3
+  2 --d--> 4
+  3 --d--> 4
+Accepting states: {4}
+String: "abd"  (n = 3)
+  S_0 (start): {0}
+  S_1 (after 'a'): {1}
+  S_2 (after 'b'): {2}
+  S_3 (after 'd'): {4}
+Result: MATCH
+Density Delta = 4   (n+1 = 4, n*m+1 = 13)
+Thompson NFA (epsilon-closure): 10 states, MATCH, density Delta_T = 9
+
+===== Demo 5 =====
+Regex: a*a*a*a*   (m = 4 positions)
+Positions: p1='a', p2='a', p3='a', p4='a'
+first  = {p1, p2, p3, p4}
+last   = {p1, p2, p3, p4}
+follow(p1) = {p1, p2, p3, p4}
+follow(p2) = {p2, p3, p4}
+follow(p3) = {p3, p4}
+follow(p4) = {p4}
+Transitions (state --char--> state):
+  0 --a--> 1
+  0 --a--> 2
+  0 --a--> 3
+  0 --a--> 4
+  1 --a--> 1
+  1 --a--> 2
+  1 --a--> 3
+  1 --a--> 4
+  2 --a--> 2
+  2 --a--> 3
+  2 --a--> 4
+  3 --a--> 3
+  3 --a--> 4
+  4 --a--> 4
+Accepting states: {0, 1, 2, 3, 4}
+String: "aaaaaaaa"  (n = 8)
+  S_0 (start): {0}
+  S_1 (after 'a'): {1, 2, 3, 4}
+  S_2 (after 'a'): {1, 2, 3, 4}
+  S_3 (after 'a'): {1, 2, 3, 4}
+  S_4 (after 'a'): {1, 2, 3, 4}
+  S_5 (after 'a'): {1, 2, 3, 4}
+  S_6 (after 'a'): {1, 2, 3, 4}
+  S_7 (after 'a'): {1, 2, 3, 4}
+  S_8 (after 'a'): {1, 2, 3, 4}
+Result: MATCH
+Density Delta = 33   (n+1 = 9, n*m+1 = 33)
+Thompson NFA (epsilon-closure): 16 states, MATCH, density Delta_T = 132
+
